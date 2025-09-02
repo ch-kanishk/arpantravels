@@ -1,0 +1,1011 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Force page to start from top on reload */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent scroll restoration and horizontal scroll */
+html, body {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.nav-logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a:hover {
+    color: #1e3a8a;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #1e3a8a;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+    opacity: 1; /* Ensure hero is always visible */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.hero-content {
+    flex: 1;
+    padding: 2rem;
+    color: white;
+    z-index: 2;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px 0 0 20px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #1e3a8a;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #1e3a8a;
+    border: 2px solid #1e3a8a;
+}
+
+.btn-outline:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* Sections */
+section {
+    padding: 5rem 0;
+}
+
+/* Specific section padding adjustments */
+.destinations {
+    padding: 5rem 0 6rem 0; /* Extra bottom padding for carousel */
+}
+
+.activities {
+    padding: 5rem 0 6rem 0; /* Extra bottom padding for marquee */
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #1e3a8a;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 3rem;
+}
+
+/* Services Section */
+.services {
+    background: #f8fafc;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Reduced min width */
+    gap: 1.5rem; /* Reduced gap */
+    max-width: 1000px; /* Limit total width */
+    margin: 0 auto; /* Center the grid */
+}
+
+.service-card {
+    background: white;
+    padding: 1.2rem; /* Reduced from 2rem */
+    border-radius: 12px; /* Smaller radius */
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Lighter shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 280px; /* Limit card width */
+    margin: 0 auto; /* Center the cards */
+}
+
+.service-card:hover {
+    transform: translateY(-5px); /* Less dramatic hover */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12); /* Subtler hover shadow */
+}
+
+.service-card i {
+    font-size: 2.2rem; /* Reduced from 3rem */
+    color: #1e3a8a;
+    margin-bottom: 0.8rem; /* Reduced margin */
+}
+
+.service-card h3 {
+    font-size: 1.2rem; /* Reduced from 1.5rem */
+    margin-bottom: 0.8rem; /* Reduced margin */
+    color: #333;
+}
+
+.service-card p {
+    color: #666;
+    line-height: 1.5; /* Slightly tighter line height */
+    font-size: 0.9rem; /* Smaller text */
+}
+
+/* Destinations Section - Carousel */
+.destinations-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0; /* Add vertical padding */
+}
+
+.destinations-container {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 1rem 0; /* Add vertical padding inside container */
+}
+
+.destinations-grid {
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.5s ease;
+    padding: 0 1rem;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    flex: 0 0 calc(33.333% - 1.33rem); /* 3 cards on desktop */
+    min-width: 300px;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+    z-index: 5; /* Ensure hover effect is visible */
+}
+
+.destination-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.destination-content {
+    padding: 2rem;
+}
+
+.destination-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #1e3a8a;
+}
+
+.destination-content p {
+    color: #666;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.carousel-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.carousel-btn:active {
+    transform: scale(0.95);
+}
+
+.carousel-btn-prev {
+    margin-right: 1rem;
+}
+
+.carousel-btn-next {
+    margin-left: 1rem;
+}
+
+/* Activities Section - Marquee */
+.activities {
+    background: #f8fafc;
+    overflow: hidden;
+    padding-bottom: 3rem; /* Add bottom padding */
+}
+
+.activities-marquee {
+    overflow: hidden;
+    position: relative;
+    margin-top: 3rem;
+    padding: 2rem 0; /* Add vertical padding to prevent cutting */
+    cursor: grab;
+    user-select: none;
+}
+
+.activities-marquee:active {
+    cursor: grabbing;
+}
+
+.activities-track {
+    display: flex;
+    gap: 2rem;
+    will-change: transform;
+    /* Remove CSS animation - will be controlled by JavaScript */
+}
+
+/* Smooth transitions for drag interactions */
+.activities-track.dragging {
+    transition: none;
+}
+
+.activities-track:not(.dragging) {
+    transition: transform 0.3s ease-out;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    flex: 0 0 320px; /* Fixed width for marquee */
+    min-width: 320px;
+    cursor: pointer;
+}
+
+.activity-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    z-index: 5; /* Ensure hover effect is visible */
+}
+
+.activity-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.activity-card:hover img {
+    transform: scale(1.05);
+}
+
+.activity-content {
+    padding: 1.5rem;
+}
+
+.activity-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #1e3a8a;
+}
+
+.activity-content p {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.read-more {
+    color: #1e3a8a;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s ease;
+}
+
+.read-more:hover {
+    gap: 1rem;
+}
+
+/* Add gradient fade effects at edges */
+.activities-marquee::before,
+.activities-marquee::after {
+    content: '';
+    position: absolute;
+    top: 2rem; /* Start from padding top */
+    bottom: 2rem; /* End at padding bottom */
+    width: 100px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.activities-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, #f8fafc, transparent);
+}
+
+.activities-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, #f8fafc, transparent);
+}
+
+/* Packages Section */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.package-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+}
+
+.package-card.featured {
+    border: 3px solid #1e3a8a;
+}
+
+.featured-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #1e3a8a;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.package-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.package-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.package-price {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.package-content {
+    padding: 2rem;
+}
+
+.package-content ul {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.package-content li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.package-content li i {
+    color: #10b981;
+    font-size: 1.1rem;
+}
+
+/* About Section */
+.about {
+    background: #f8fafc;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: #666;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature i {
+    font-size: 1.5rem;
+    color: #1e3a8a;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 200px;
+    border-radius: 20px;
+}
+
+/* Contact Section */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-info {
+    display: grid;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: 15px;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: #1e3a8a;
+    margin-top: 0.5rem;
+}
+
+.contact-item h3 {
+    margin-bottom: 0.5rem;
+    color: #1e3a8a;
+}
+
+.contact-item p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.contact-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1e3a8a;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Footer */
+.footer {
+    background: #1e3a8a;
+    color: white;
+    padding: 3rem 0 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.footer-section p,
+.footer-section li {
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.footer-section a:hover {
+    opacity: 1;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.social-links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.8;
+}
+
+/* Tablet and Small Desktop */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .hero-content {
+        padding: 2rem;
+    }
+}
+
+/* Mobile and Tablet */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 6rem 0 2rem 0; /* More top padding for mobile */
+        min-height: 100vh;
+    }
+    
+    .hero-content {
+        padding: 2rem 1rem; /* Add side padding */
+        margin-top: 2rem; /* Add top margin */
+    }
+    
+    .hero-content h1 {
+        font-size: 2.2rem;
+        line-height: 1.3;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .hero-image {
+        margin-top: 3rem;
+        padding: 0 1rem;
+    }
+    
+    .hero-image img {
+        border-radius: 20px;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem; /* Even smaller gap on mobile */
+    }
+    
+    .service-card {
+        padding: 1rem; /* Even smaller padding on mobile */
+        max-width: 100%; /* Full width on mobile */
+    }
+    
+    .service-card i {
+        font-size: 2rem; /* Smaller icons on mobile */
+    }
+    
+    .service-card h3 {
+        font-size: 1.1rem; /* Smaller titles on mobile */
+    }
+    
+    /* Mobile Carousel - 1 card */
+    .destination-card {
+        flex: 0 0 100%; /* 1 card on mobile */
+        min-width: 0; /* Remove min-width to allow full responsiveness */
+        width: 100%;
+    }
+    
+    .carousel-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .carousel-btn-prev {
+        margin-right: 0.5rem;
+        left: 0.5rem; /* Position closer to edge in mobile */
+    }
+    
+    .carousel-btn-next {
+        margin-left: 0.5rem;
+        right: 0.5rem; /* Position closer to edge in mobile */
+    }
+    
+    /* Mobile Marquee */
+    .activity-card {
+        flex: 0 0 280px;
+        min-width: 280px;
+    }
+    
+    .activities-marquee {
+        padding: 1.5rem 0; /* Reduced padding for mobile */
+    }
+    
+    .activities-marquee::before,
+    .activities-marquee::after {
+        width: 50px;
+        top: 1.5rem;
+        bottom: 1.5rem;
+    }
+    
+    .destinations-carousel {
+        padding: 1.5rem 0; /* Reduced padding for mobile */
+    }
+    
+    .destinations-container {
+        padding: 0.5rem 0; /* Reduced padding for mobile */
+    }
+    
+    .destinations-grid {
+        gap: 0; /* Remove gap in mobile to prevent half-cards */
+        padding: 0; /* Remove padding to maximize card width */
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    section {
+        padding: 3rem 0;
+    }
+    
+    section h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        padding: 1rem 1.5rem;
+    }
+    
+    .navbar {
+        padding: 0.5rem 0;
+    }
+    
+    .hero {
+        padding: 7rem 0 2rem 0; /* Even more top padding for small mobile */
+    }
+    
+    .hero-content {
+        padding: 1.5rem;
+        margin-top: 1rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    section {
+        padding: 3rem 0;
+    }
+    
+    section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+    
+    /* Ensure cards fit perfectly on small mobile */
+    .destination-card {
+        flex: 0 0 100%;
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+    }
+    
+    .destinations-grid {
+        gap: 0;
+        padding: 0;
+    }
+    
+    .destinations-container {
+        padding: 0;
+    }
+    
+    .destinations-carousel {
+        padding: 1rem 0.5rem;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .carousel-btn-prev {
+        left: 0.25rem;
+    }
+    
+    .carousel-btn-next {
+        right: 0.25rem;
+    }
+}
